@@ -1,0 +1,11 @@
+{
+ "schemaVersion":1,"id":"legacy_totem_engine","name":"Legacy Totem Engine",
+ "version":"0.1.0+1.21.11","environment":"client","authors":["testmaster7"],
+ "description":"An all-in-one client-side totem customization mod featuring adjustable totem size, pop animations, particle effects and inventory highlighting.\n\nPress U to open settings.\n\nMade by testmaster7\n\nhttps://discord.gg/1989xcpvp",
+ "icon":"assets/legacy_totem_engine/icon.png",
+ "contact":{"homepage":"https://discord.gg/1989xcpvp"},
+ "entrypoints":{"client":["legacy.Legacy"],"modmenu":["legacy.Integration"]},
+ "mixins":["legacy.mixins.json"],
+ "depends":{"fabricloader":">=0.18.4","minecraft":"1.21.11","java":">=21","fabric-api":"*"},
+ "suggests":{"modmenu":"*"}
+}
