@@ -3,6 +3,9 @@ package legacy.mixin;
 import static legacy.Option.*;
 
 import legacy.Colors;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.resources.Identifier;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import org.spongepowered.asm.mixin.*;
@@ -16,6 +19,19 @@ abstract class Sparks extends SimpleAnimatedParticle {
   }
 
   @Unique private boolean legacy$custom;
+  @Unique private boolean legacy$white;
+
+  // The parent selects another atlas frame each tick. Keep only exact white
+  // samples on a neutral mask, including translucent whites in mixed palettes.
+  @Unique
+  private void legacy$refreshWhite() {
+    if (!legacy$white) return;
+    setColor(0xffffff);
+    int frame = Math.min(7, age * 8 / Math.max(1, lifetime + 1));
+    TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_PARTICLES);
+    sprite = atlas.getSprite(Identifier.parse("legacy_totem_engine:white_" + frame));
+  }
+
   @Unique private float legacy$alpha, legacy$spin;
 
   @Inject(method = "<init>", at = @At("RETURN"))
@@ -65,6 +81,8 @@ abstract class Sparks extends SimpleAnimatedParticle {
     if (MODE.on() && !(MODE.get() == 7 && PRESET.get() == 0 && legacy$vanilla())) {
       int color = Colors.sample();
       setColor(color);
+      legacy$white = (color & 0xffffff) == 0xffffff;
+      legacy$refreshWhite();
       legacy$alpha *= (color >>> 24) / 255f;
     }
     alpha = IN.on() ? 0 : legacy$alpha;
@@ -86,6 +104,7 @@ abstract class Sparks extends SimpleAnimatedParticle {
   public void tick() {
     super.tick();
     if (!legacy$custom || !MASTER.on() || !FX.on()) return;
+    legacy$refreshWhite();
     oRoll = roll;
     roll += legacy$spin;
     float t = age / (float) lifetime;

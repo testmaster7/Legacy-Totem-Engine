@@ -1,3 +1,11 @@
+# 0.1.1 white particle update
+
+These JARs use the checksum-verified 0.1.0 releases with a targeted ASM update to Sparks, eight white alpha masks and a version bump. All other existing entries are byte-identical. The source includes the corresponding Java changes. The configuration and palette assertions passed, including white, partial alpha and mixed colors. ASM data-flow verification passed for Sparks in all 18 archives.
+
+No in-game or Fabric launch test has been run on 0.1.1. Test in a loaded world with U → Particles → Presets → White, then Pop → Test Pop. Check single #FFFFFF, Purple + White, opacity, and Vanilla with the same resource packs. Shader lighting or other mods can still modify final screen colors.
+
+## Historical 0.1.0 results
+
 # Fabric port checks
 
 The 18 release JARs were loaded separately on their exact game versions with Fabric Loader 0.20.1 and matching Fabric API. A separate pre-launch test entry point requested class loading of every Mixin target and the main menu, picker, item selector and client initializer. All 18 runs reached the end without a transformation or class loading failure. The entry point exits before opening a window. It is excluded from the mod.

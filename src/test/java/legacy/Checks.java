@@ -55,6 +55,13 @@ public class Checks {
     Colors.preset(2);
     Colors.preset(PRESET.max);
     assert C1.get() == 0xff445566;
+    MODE.set(7);
+    Colors.preset(3);
+    assert Colors.sample() == 0xffffffff;
+    C1.set(Colors.parse("#FFFFFF80"));
+    assert Colors.sample() == 0x80ffffff;
+    Colors.preset(10);
+    assert Colors.sample() != Colors.sample();
     Files.writeString(p, "{broken");
     load(p);
     assert MAIN.get() == 100;
