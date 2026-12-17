@@ -1,3 +1,11 @@
+# Fabric port checks
+
+The 18 release JARs were loaded separately on their exact game versions with Fabric Loader 0.20.1 and matching Fabric API. A separate pre-launch test entry point requested class loading of every Mixin target and the main menu, picker, item selector and client initializer. All 18 runs reached the end without a transformation or class loading failure. The entry point exits before opening a window. It is excluded from the mod.
+
+All 17 new ports compiled and passed the standalone assertions in Checks.java. The 1.21 family uses Java 21 bytecode remapped to intermediary. The 26.x family uses Java 25 with unobfuscated names. Each archive passed a ZIP integrity check and contains the matching game dependency, client environment, required Mixin classes and original project icon.
+
+Only the 1.21.11 build has been played in a world. All other versions remain pre-releases. Input, rendering, profile persistence in-game, Mod Menu integration, multiplayer and performance on these versions remain unverified. The 1.21.11 limitations below also apply to the ports.
+
 # Legacy Totem Engine 0.1.0 • test report
 
 **Status** — Single-player test build, Minecraft Java 1.21.11. The exhaustive release checklist is still open.
