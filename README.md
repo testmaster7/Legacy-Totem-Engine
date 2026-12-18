@@ -1,31 +1,37 @@
 # Legacy Totem Engine
 
+Made by testmaster7 · [Discord](https://discord.gg/1989xcpvp) · [Latest release](https://github.com/testmaster7/Legacy-Totem-Engine/releases/tag/v0.1.2)
+
 ## Fabric downloads
 
-Install one JAR for your Minecraft version with Fabric API. Remove the older copy first. Mod Menu is optional. Minecraft’s language setting selects English, Spanish, French, German or Japanese. English is the fallback.
+Choose one JAR for your exact Minecraft version. Remove any older copy from your mods folder. Install the matching [Fabric API](https://modrinth.com/mod/fabric-api). Use Java 21 for 1.21.x or Java 25 for 26.x.
+
+[Mod Menu](https://modrinth.com/mod/modmenu) is optional. Open **Mods → Legacy Totem Engine → Configure** to change settings. The interface follows Minecraft’s language setting for Spanish, French, German and Japanese, with English as the fallback.
 
 Version 0.1.2 fixes the particle atlas lookup for white totem pops. Press **U** to open settings.
 
-[26.4](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.4.jar) | [26.3](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.3.jar) | [26.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.2.jar) | [26.1.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.2.jar) | [26.1.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.1.jar) | [26.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.jar) | [1.21.11](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.11.jar) | [1.21.10](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.10.jar) | [1.21.9](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.9.jar) | [1.21.8](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.8.jar) | [1.21.7](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.7.jar) | [1.21.6](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.6.jar) | [1.21.5](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.5.jar) | [1.21.4](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.4.jar) | [1.21.3](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.3.jar) | [1.21.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.2.jar) | [1.21.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.1.jar) | [1.21](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.jar)
+| Minecraft | Download |
+| --- | --- |
+| 26.4 | [Download 26.4](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.4.jar) |
+| 26.3 | [Download 26.3](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.3.jar) |
+| 26.2 | [Download 26.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.2.jar) |
+| 26.1.2 | [Download 26.1.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.2.jar) |
+| 26.1.1 | [Download 26.1.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.1.jar) |
+| 26.1 | [Download 26.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B26.1.jar) |
+| 1.21.11 | [Download 1.21.11](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.11.jar) |
+| 1.21.10 | [Download 1.21.10](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.10.jar) |
+| 1.21.9 | [Download 1.21.9](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.9.jar) |
+| 1.21.8 | [Download 1.21.8](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.8.jar) |
+| 1.21.7 | [Download 1.21.7](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.7.jar) |
+| 1.21.6 | [Download 1.21.6](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.6.jar) |
+| 1.21.5 | [Download 1.21.5](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.5.jar) |
+| 1.21.4 | [Download 1.21.4](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.4.jar) |
+| 1.21.3 | [Download 1.21.3](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.3.jar) |
+| 1.21.2 | [Download 1.21.2](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.2.jar) |
+| 1.21.1 | [Download 1.21.1](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.1.jar) |
+| 1.21 | [Download 1.21](https://github.com/testmaster7/Legacy-Totem-Engine/releases/download/v0.1.2/legacy-totem-engine-0.1.2%2B1.21.jar) |
 
 An all-in-one client-side totem customization mod featuring adjustable totem size, pop animations, particle effects and inventory highlighting.
-
-Press **U** to open settings.
-
-Made by testmaster7
-
-https://discord.gg/1989xcpvp
-
-
-
-
-## Install on Windows
-
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your version. The pre-launch checks used Loader 0.20.1.
-2. Put the chosen JAR and the matching [Fabric API](https://modrinth.com/mod/fabric-api/versions) in the mods folder of your instance. Remove older copies of this mod first.
-3. Launch Minecraft with Fabric. [Mod Menu](https://modrinth.com/mod/modmenu/versions) is optional. No server installation is needed.
-
-![Settings in Minecraft 1.21.11](docs/general.png)
 
 ## Controls
 
