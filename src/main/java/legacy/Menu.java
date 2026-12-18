@@ -32,7 +32,7 @@ public class Menu extends Panel {
   }
 
   void add(Option... options) {
-    for (Option o : options) lines.add(new Row(o.label, o, null, null));
+    for (Option o : options) lines.add(new Row(Lang.tr(o.label), o, null, null));
   }
 
   void action(String label, String value, Runnable run) {
@@ -40,7 +40,7 @@ public class Menu extends Panel {
   }
 
   void more() {
-    action("Advanced settings", advanced ? "Hide −" : "Show +", () -> advanced = !advanced);
+    action(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.17437a41", "Advanced settings"), advanced ? net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.80d3a6d4", "Hide −") : net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.938fffe8", "Show +"), () -> advanced = !advanced);
   }
 
   void confirm(Runnable r) {
@@ -55,7 +55,7 @@ public class Menu extends Panel {
           48,
           h / 2 + 4,
           120,
-          "Cancel",
+          net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.77df1a9a", "Cancel"),
           () -> {
             pending = null;
             rebuild();
@@ -64,7 +64,7 @@ public class Menu extends Panel {
           180,
           h / 2 + 4,
           120,
-          "Confirm",
+          net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.9be97ea0", "Confirm"),
           () -> {
             Runnable r = pending;
             pending = null;
@@ -79,7 +79,7 @@ public class Menu extends Panel {
           7 + i * 56,
           23,
           54,
-          TABS[i],
+          Lang.tr(TABS[i]),
           () -> {
             tab = j;
             scroll = 0;
@@ -91,10 +91,10 @@ public class Menu extends Panel {
     switch (tab) {
       case 0 -> {
         add(MASTER, HAND, POP, FX, MARK);
-        action("Restore vanilla settings", "Disable effects", () -> MASTER.set(0));
+        action(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.2d043a9a", "Restore vanilla settings"), net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.adc987aa", "Disable effects"), () -> MASTER.set(0));
         action(
-            "Reset all settings",
-            "All 7 profiles",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.628e2f13", "Reset all settings"),
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.9cb6e5b2", "All 7 profiles"),
             () ->
                 confirm(
                     () -> {
@@ -114,7 +114,7 @@ public class Menu extends Panel {
       case 2 -> {
         add(POP, HIDE, PS, SPEED, LENGTH, ALPHA, PX, PY);
         action(
-            "Displayed item",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.4d491f12", "Displayed item"),
             font.plainSubstrByWidth(current().item.split(":")[1], 135),
             () -> minecraft.setScreen(new ItemsMenu(this)));
         add(SPIN, MOVE, LOCK);
@@ -141,7 +141,7 @@ public class Menu extends Panel {
       }
       case 5 -> {
         action(
-            "Active profile",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.26d60aaf", "Active profile"),
             "" + (data.active + 1) + " / 7",
             () -> {
               data.active = (data.active + 1) % 7;
@@ -150,11 +150,11 @@ public class Menu extends Panel {
               init();
             });
         action(
-            "Rename",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.91b0235e", "Rename"),
             font.plainSubstrByWidth(current().name, 136),
             () -> minecraft.setScreen(new Rename(this)));
         action(
-            "Copy to slot",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.3afcfaf8", "Copy to slot"),
             "" + (dest + 1),
             () -> {
               do {
@@ -162,27 +162,27 @@ public class Menu extends Panel {
               } while (dest == data.active);
             });
         action(
-            "Duplicate profile",
-            "Copy",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.706c7774", "Duplicate profile"),
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.202395", "Copy"),
             () -> confirm(() -> importJson(JSON.toJson(current()), dest)));
         action(
-            "Export profile",
-            "Copy JSON",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.7c7f115d", "Export profile"),
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.cda5a693", "Copy JSON"),
             () -> {
               minecraft.keyboardHandler.setClipboard(JSON.toJson(current()));
-              status = "Copied";
+              status = net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.78a562e4", "Copied");
             });
         action(
-            "Import profile",
-            "Paste JSON",
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.c454f04e", "Import profile"),
+            net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.d59ab675", "Paste JSON"),
             () ->
                 confirm(
                     () -> {
                       try {
                         importJson(minecraft.keyboardHandler.getClipboard(), data.active);
-                        status = "Imported";
+                        status = net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.eaad8f24", "Imported");
                       } catch (RuntimeException ex) {
-                        status = "Invalid JSON";
+                        status = net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.25acd991", "Invalid JSON");
                       }
                     }));
       }
@@ -213,7 +213,7 @@ public class Menu extends Panel {
             x,
             y,
             36,
-            enabled.display(),
+            Lang.tr(enabled.display()),
             () -> {
               enabled.set(1 - enabled.get());
               rebuild();
@@ -223,12 +223,12 @@ public class Menu extends Panel {
       boolean slider = !color && o.choices == null && !o.unit.equals("bool");
       String tip =
           switch (o) {
-            case SPEED, LENGTH -> "Pop time = 2 seconds × duration / speed";
-            case LOCK -> "Keep the pop centered while it moves in depth";
-            case GRAVITY -> "Negative rises, zero floats, positive falls";
-            case OWN, OTHERS -> "Toggle visible totem bursts";
-            case SCALE -> "Release to resize";
-            default -> slider ? "Drag or scroll for precise steps" : o.label;
+            case SPEED, LENGTH -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.c94c14e9", "Pop time = 2 seconds × duration / speed");
+            case LOCK -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.b0509ff9", "Keep the pop centered while it moves in depth");
+            case GRAVITY -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.30f80921", "Negative rises, zero floats, positive falls");
+            case OWN, OTHERS -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.9622deac", "Toggle visible totem bursts");
+            case SCALE -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.949c3500", "Release to resize");
+            default -> slider ? net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.c0e8c649", "Drag or scroll for precise steps") : Lang.tr(o.label);
           };
       hits.add(
           new Hit(
@@ -236,7 +236,7 @@ public class Menu extends Panel {
               y,
               335 - x,
               18,
-              o.display(),
+              Lang.tr(o.display()),
               () -> {
                 if (color) minecraft.setScreen(new Picker(this, o));
                 else if (o == PRESET) Colors.preset((o.get() + 1) % (o.max + 1));
@@ -252,18 +252,18 @@ public class Menu extends Panel {
               slider ? o : null,
               tip));
     }
-    button(9, h - 26, 93, tab == 5 ? "Reset profile" : "Reset", () -> confirm(this::resetTab));
+    button(9, h - 26, 93, tab == 5 ? net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.cb7ab3b8", "Reset profile") : net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.4b32d2f", "Reset"), () -> confirm(this::resetTab));
     if (tab == 2 && minecraft.player != null)
       button(
           126,
           h - 26,
           96,
-          "Test Pop",
+          net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.bf67d5c3", "Test Pop"),
           () -> {
             minecraft.setScreen(null);
             Legacy.test(minecraft);
           });
-    button(w - 102, h - 26, 93, "Done", this::onClose);
+    button(w - 102, h - 26, 93, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.2097a2", "Done"), this::onClose);
   }
 
   void resetTab() {
@@ -310,7 +310,7 @@ public class Menu extends Panel {
   @Override
   void paint(GuiGraphics g, int mx, int my) {
     if (pending != null) {
-      g.drawCenteredString(font, "Overwrite saved settings?", w / 2, h / 2 - 15, text());
+      g.drawCenteredString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.8d94c36e", "Overwrite saved settings?"), w / 2, h / 2 - 15, text());
       return;
     }
     g.fill(7 + 56 * tab, 40, 61 + 56 * tab, 42, text());

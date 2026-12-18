@@ -28,20 +28,20 @@ abstract class Editor extends Panel {
 
 class Rename extends Editor {
   Rename(Screen p) {
-    super(p, "Rename profile");
+    super(p, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.97b20ae7", "Rename profile"));
   }
 
   @Override
   protected void init() {
     center(224, 84, 1);
-    var e = field(12, 27, 200, Config.current().name, 32, "Name");
+    var e = field(12, 27, 200, Config.current().name, 32, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.24eeab", "Name"));
     setInitialFocus(e);
-    button(12, 54, 95, "Cancel", this::onClose);
+    button(12, 54, 95, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.77df1a9a", "Cancel"), this::onClose);
     button(
         116,
         54,
         96,
-        "Save",
+        net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.27359d", "Save"),
         () -> {
           if (!e.getValue().isBlank()) {
             Config.current().name = e.getValue().strip();
@@ -58,7 +58,7 @@ class ItemsMenu extends Editor {
   int offset, rows;
 
   ItemsMenu(Screen p) {
-    super(p, "Displayed item");
+    super(p, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.4d491f12", "Displayed item"));
     for (Item it : BuiltInRegistries.ITEM) if (it != Items.AIR) all.add(it.getDefaultInstance());
   }
 
@@ -66,12 +66,12 @@ class ItemsMenu extends Editor {
   protected void init() {
     rows = Math.clamp((height - 86) / 20, 3, 9);
     center(270, 80 + rows * 20, 1);
-    var e = field(12, 24, 246, query, 80, "Search items");
-    e.setHint(Component.literal("Search items…"));
+    var e = field(12, 24, 246, query, 80, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.b955d768", "Search items"));
+    e.setHint(Component.literal(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.716535be", "Search items…")));
     e.setResponder(this::filter);
     setInitialFocus(e);
     filter(query);
-    button(84, h - 25, 102, "Cancel", this::onClose);
+    button(84, h - 25, 102, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.77df1a9a", "Cancel"), this::onClose);
   }
 
   void filter(String str) {
@@ -120,7 +120,7 @@ class ItemsMenu extends Editor {
       g.renderItem(s, x + 2, y + 2);
       if (over) g.renderTooltip(font, s, mx + left, my + top);
     }
-    if (found.isEmpty()) g.drawCenteredString(font, "No items", w / 2, 60, text());
+    if (found.isEmpty()) g.drawCenteredString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.d30858c1", "No items"), w / 2, 60, text());
   }
 }
 
@@ -135,7 +135,7 @@ class Picker extends Editor {
   float cached = -1;
 
   Picker(Screen p, Option o) {
-    super(p, o.label);
+    super(p, Lang.tr(o.label));
     option = o;
   }
 
@@ -143,7 +143,7 @@ class Picker extends Editor {
   protected void init() {
     center(302, 180, 1);
     if (texture == null) {
-      texture = new DynamicTexture(() -> "Legacy color picker", 180, 88, true);
+      texture = new DynamicTexture(() -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.60768ec2", "Legacy color picker"), 180, 88, true);
       minecraft.getTextureManager().register(ID, texture);
       for (int x = 0; x < 88; x++)
         for (int y = 0; y < 88; y++) {
@@ -166,10 +166,10 @@ class Picker extends Editor {
       boxes[i].setResponder(str -> input(n, str));
     }
     update(option.get(), -1, true);
-    button(9, 151, 65, "Copy", () -> minecraft.keyboardHandler.setClipboard(Colors.hex(color)));
-    button(80, 151, 65, "Paste", () -> input(-1, minecraft.keyboardHandler.getClipboard().strip()));
-    button(151, 151, 65, "Reset", () -> update(option.def, -1, true));
-    button(222, 151, 71, "Done", this::onClose);
+    button(9, 151, 65, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.202395", "Copy"), () -> minecraft.keyboardHandler.setClipboard(Colors.hex(color)));
+    button(80, 151, 65, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.4952e73", "Paste"), () -> input(-1, minecraft.keyboardHandler.getClipboard().strip()));
+    button(151, 151, 65, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.4b32d2f", "Reset"), () -> update(option.def, -1, true));
+    button(222, 151, 71, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.2097a2", "Done"), this::onClose);
   }
 
   static float hue(double x, double y) {
@@ -277,7 +277,7 @@ class Picker extends Editor {
     for (int i = 0; i < 3; i++)
       g.drawString(font, "RGB".substring(i, i + 1), 201, 47 + i * 20, text());
     g.fill(197, 103, 293, 118, color);
-    g.drawString(font, "Opacity  " + Math.round((color >>> 24) / 2.55) + "%", 10, 115, text());
+    g.drawString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_totem_engine.ui.17b08feb", "Opacity") + "  " + Math.round((color >>> 24) / 2.55) + "%", 10, 115, text());
     int pos = 10 + Math.round((color >>> 24) * 282 / 255f);
     g.fill(10, 132, 292, 139, 0xff37373d);
     g.fill(10, 132, pos, 139, 0xff000000 | color);

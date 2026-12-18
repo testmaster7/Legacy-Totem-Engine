@@ -28,7 +28,7 @@ abstract class Sparks extends SimpleAnimatedParticle {
     if (!legacy$white) return;
     setColor(0xffffff);
     int frame = Math.min(7, age * 8 / Math.max(1, lifetime + 1));
-    TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_PARTICLES);
+    TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(Identifier.parse("minecraft:particles"));
     sprite = atlas.getSprite(Identifier.parse("legacy_totem_engine:white_" + frame));
   }
 

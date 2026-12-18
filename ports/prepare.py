@@ -30,13 +30,14 @@ if not modern:
     sparks = java / 'legacy/mixin/Sparks.java'
     code = sparks.read_text().replace('Identifier', 'ResourceLocation')
     if int(version.split('.')[2] if version.count('.') == 2 else 0) < 9:
+        code = code.replace('ResourceLocation.parse("minecraft:particles")','TextureAtlas.LOCATION_PARTICLES')
         code = code.replace('Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(',
                             '(TextureAtlas) Minecraft.getInstance().getTextureManager().getTexture(')
     sparks.write_text(code)
 resources = out / 'src/main/resources'
 metadata = resources / 'fabric.mod.json'
 data = json.loads(metadata.read_text())
-data['version'] = '0.1.1+' + version
+data['version'] = '0.1.2+' + version
 data['depends']['minecraft'] = version
 if modern:
     data['depends']['java'] = '>=25'
